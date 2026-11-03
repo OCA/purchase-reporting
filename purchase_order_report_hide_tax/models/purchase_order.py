@@ -20,7 +20,10 @@ class PurchaseOrder(models.Model):
             ).tax_ids.tax_group_id
             if first_line_tax_group.filtered("show_tax_column_in_purchase_report"):
                 continue
-            # Mixed group taxes, let's show them for clarity
-            order.show_tax_column_in_report = (
-                first_line_tax_group != order_lines.tax_ids.tax_group_id
+            # Mixed group taxes, let's show them for clarity. Every line is compared
+            # with the first one: comparing with the union of all groups misses
+            # lines whose groups are a subset of the first line's ones.
+            order.show_tax_column_in_report = any(
+                line.tax_ids.tax_group_id != first_line_tax_group
+                for line in order_lines
             )

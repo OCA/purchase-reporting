@@ -7,6 +7,12 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestPurchaseOrderReportHideTax(BaseCommon):
+    _test_user_groups = (
+        "base.group_user",
+        "purchase.group_purchase_user",
+        "account.group_account_manager",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -43,7 +49,7 @@ class TestPurchaseOrderReportHideTax(BaseCommon):
                             "product_id": self.product.id,
                             "product_qty": 1.0,
                             "price_unit": 100.0,
-                            "tax_ids": [Command.link(taxes.id)],
+                            "tax_ids": [Command.set(taxes.ids)],
                         }
                     )
                     for taxes in taxes_per_line
@@ -57,6 +63,16 @@ class TestPurchaseOrderReportHideTax(BaseCommon):
         self.assertFalse(po.show_tax_column_in_report)
         # Mixed tax groups (10% + 15%) -> should show it (True)
         po = self._create_po([self.tax_10, self.tax_15])
+        po._compute_show_tax_column_in_report()
+        self.assertTrue(po.show_tax_column_in_report)
+
+    def test_show_tax_column_in_report_first_line_has_all_groups(self):
+        # The first line uses every group of the order, the second only one
+        po = self._create_po([self.tax_10 | self.tax_15, self.tax_10])
+        po._compute_show_tax_column_in_report()
+        self.assertTrue(po.show_tax_column_in_report)
+        # Same lines in reverse order must give the same result
+        po = self._create_po([self.tax_10, self.tax_10 | self.tax_15])
         po._compute_show_tax_column_in_report()
         self.assertTrue(po.show_tax_column_in_report)
 
