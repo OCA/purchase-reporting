@@ -19,11 +19,11 @@ msgstr ""
 #. module: purchase_order_report_xlsx
 #: model:ir.actions.report,print_report_name:purchase_order_report_xlsx.action_report_purchase_order_xlsx
 msgid ""
-"(object.state in ('draft', 'sent') and 'Request for Quotation - %s' % object.name or "
-"'Purchase Order - %s' % object.name)"
+"(object.state in ('draft', 'sent') and 'Request for Quotation - %s' % "
+"object.name or 'Purchase Order - %s' % object.name)"
 msgstr ""
-"(object.state in ('draft', 'sent') and 'Richiesta di preventivo - %s' % object.name or "
-"'Ordine di acquisto - %s' % object.name)"
+"(object.state in ('draft', 'sent') and 'Richiesta di preventivo - %s' % "
+"object.name or 'Ordine di acquisto - %s' % object.name)"
 
 #. module: purchase_order_report_xlsx
 #. odoo-python
